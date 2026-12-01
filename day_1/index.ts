@@ -22,11 +22,16 @@ arrayStrings.forEach((id) => {
 
 resultArray.sort((a, b) => b.count - a.count);
 
-const result = resultArray.slice(0, 3).reduce((prev, current) => {
+const resultMostCommon = resultArray.slice(0, 3).reduce((prev, current) => {
   return prev * current.id;
 }, 1);
 
-console.log(result);
+const resultLeastCommon = resultArray
+  .slice(resultArray.length - 4, resultArray.length - 1)
+  .reduce((prev, current) => {
+    return prev * current.id;
+  }, 1);
+console.log(resultMostCommon, resultLeastCommon);
 
 function idExistsInResults(id: number): boolean {
   let exists = false;
