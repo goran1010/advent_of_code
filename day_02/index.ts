@@ -1,5 +1,4 @@
 import { readFileSync } from "fs";
-import { dirname } from "path";
 
 const stationPattern = "roygbv";
 const MAX_DISTANCE = stationPattern.length;
