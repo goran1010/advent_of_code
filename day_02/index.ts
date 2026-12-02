@@ -1,4 +1,5 @@
 import { readFileSync } from "fs";
+import { dirname } from "path";
 
 const stationPattern = "roygbv";
 const MAX_DISTANCE = stationPattern.length;
@@ -16,19 +17,19 @@ function calculateDistanceTraveled(currentInput: string) {
 }
 
 function calculateNewDistance(
+  previousStation: string,
   currentStation: string,
-  nextStation: string,
 ): number {
+  const indexOfPreviousStation = stationPattern.indexOf(previousStation);
   const indexOfCurrentStation = stationPattern.indexOf(currentStation);
-  const indexOfNextStation = stationPattern.indexOf(nextStation);
 
-  if (indexOfCurrentStation === indexOfNextStation) {
+  if (indexOfPreviousStation === indexOfCurrentStation) {
     return MAX_DISTANCE;
   }
-  if (indexOfCurrentStation < indexOfNextStation) {
-    return indexOfNextStation - indexOfCurrentStation;
+  if (indexOfPreviousStation < indexOfCurrentStation) {
+    return indexOfCurrentStation - indexOfPreviousStation;
   }
-  return indexOfNextStation + MAX_DISTANCE - indexOfCurrentStation;
+  return indexOfCurrentStation + MAX_DISTANCE - indexOfPreviousStation;
 }
 
 const distanceTraveled = calculateDistanceTraveled(input);
